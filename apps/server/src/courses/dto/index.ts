@@ -1,0 +1,4 @@
+// DTO exports
+export { CreateCourseDto } from './create-course.dto';
+export { UpdateCourseDto } from './update-course.dto';
+export { CourseResponseDto } from './course-response.dto';
