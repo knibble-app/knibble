@@ -6,8 +6,7 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/useColorScheme';
-import { AuthProvider } from '@/contexts/AuthContext';
-import { useAuth } from '../lib/auth/mobile';
+import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 
 function NavigationContainer() {
   const { user, loading } = useAuth();
@@ -15,7 +14,7 @@ function NavigationContainer() {
   useEffect(() => {
     if (!loading) {
       if (user) {
-        router.replace('/(tabs)');
+        router.replace('/home');
       } else {
         router.replace('/(auth)/sign-in');
       }
@@ -24,7 +23,7 @@ function NavigationContainer() {
 
   return (
     <Stack>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="home" options={{ headerShown: false }} />
       <Stack.Screen name="(auth)" options={{ headerShown: false }} />
       <Stack.Screen name="+not-found" />
     </Stack>

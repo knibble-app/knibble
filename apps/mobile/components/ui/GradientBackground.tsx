@@ -1,7 +1,7 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { AppTheme } from '@/constants/Colors';
+import { StyleSheet } from 'react-native';
+import { Theme } from '@/constants/Colors';
 
 interface GradientBackgroundProps {
   children: React.ReactNode;
@@ -11,7 +11,7 @@ interface GradientBackgroundProps {
 
 export const GradientBackground: React.FC<GradientBackgroundProps> = ({
   children,
-  colors = AppTheme.gradients.primaryVertical,
+  colors = Theme.gradients.primaryVertical,
   style,
 }) => {
   return (

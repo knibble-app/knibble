@@ -1,12 +1,12 @@
 import React from 'react';
-import { View, StyleSheet, ViewStyle } from 'react-native';
-import { AppTheme } from '@/constants/Colors';
+import { View, ViewStyle, StyleSheet } from 'react-native';
+import { Theme } from '@/constants/Colors';
 
 interface CardProps {
   children: React.ReactNode;
   style?: ViewStyle;
-  padding?: keyof typeof AppTheme.spacing;
-  borderRadius?: keyof typeof AppTheme.borderRadius;
+  padding?: keyof typeof Theme.spacing;
+  borderRadius?: keyof typeof Theme.borderRadius;
 }
 
 export const Card: React.FC<CardProps> = ({
@@ -15,15 +15,17 @@ export const Card: React.FC<CardProps> = ({
   padding = 'lg',
   borderRadius = 'lg',
 }) => {
+  const cardStyle = [
+    styles.card,
+    {
+      padding: Theme.spacing[padding],
+      borderRadius: Theme.borderRadius[borderRadius],
+    },
+    style,
+  ];
+
   return (
-    <View style={[
-      styles.card,
-      {
-        padding: AppTheme.spacing[padding],
-        borderRadius: AppTheme.borderRadius[borderRadius],
-      },
-      style
-    ]}>
+    <View style={cardStyle}>
       {children}
     </View>
   );
@@ -31,11 +33,7 @@ export const Card: React.FC<CardProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: AppTheme.colors.white,
-    shadowColor: AppTheme.colors.black,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
+    backgroundColor: Theme.colors.white,
+    ...Theme.shadows.lg,
   },
 });

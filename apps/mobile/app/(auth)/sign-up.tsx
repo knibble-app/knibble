@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, Alert, ActivityIndicator, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useAuth } from '@/contexts/AuthContext';
-import { AppTheme } from '@/constants/Colors';
+import { Theme } from '@/constants/Colors';
 import { GoogleIcon } from '@/components/ui/GoogleIcon';
 
 export default function SignUpScreen() {
@@ -41,7 +41,7 @@ export default function SignUpScreen() {
           [{ text: 'OK', onPress: () => router.replace('/(auth)/sign-in') }]
         );
       }
-    } catch (err) {
+    } catch {
       Alert.alert('Error', 'An unexpected error occurred');
     } finally {
       setLoading(false);
@@ -62,7 +62,7 @@ export default function SignUpScreen() {
       } else {
         Alert.alert('Authentication Issue', 'Sign up completed but no session was established. Please try again.');
       }
-    } catch (err) {
+    } catch {
       Alert.alert('Error', 'An unexpected error occurred during authentication');
     } finally {
       setLoading(false);
@@ -71,7 +71,7 @@ export default function SignUpScreen() {
 
   return (
     <LinearGradient
-      colors={AppTheme.gradients.primaryVertical}
+      colors={Theme.gradients.primaryVertical}
       style={styles.container}
     >
       <View style={styles.content}>
@@ -84,7 +84,7 @@ export default function SignUpScreen() {
           <TextInput
             style={styles.input}
             placeholder="Email"
-            placeholderTextColor={AppTheme.colors.secondary[400]}
+            placeholderTextColor={Theme.colors.secondary[400]}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
@@ -95,7 +95,7 @@ export default function SignUpScreen() {
           <TextInput
             style={styles.input}
             placeholder="Password"
-            placeholderTextColor={AppTheme.colors.secondary[400]}
+            placeholderTextColor={Theme.colors.secondary[400]}
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -105,7 +105,7 @@ export default function SignUpScreen() {
           <TextInput
             style={styles.input}
             placeholder="Confirm Password"
-            placeholderTextColor={AppTheme.colors.secondary[400]}
+            placeholderTextColor={Theme.colors.secondary[400]}
             value={confirmPassword}
             onChangeText={setConfirmPassword}
             secureTextEntry
@@ -113,30 +113,30 @@ export default function SignUpScreen() {
           />
 
           <TouchableOpacity
-            style={[styles.button, loading && styles.buttonDisabled]}
+            style={[styles.primaryButton, loading && styles.buttonDisabled]}
             onPress={handleSignUp}
             disabled={loading}
           >
             {loading ? (
-              <ActivityIndicator color={AppTheme.colors.white} />
+              <ActivityIndicator color={Theme.colors.white} />
             ) : (
-              <Text style={styles.buttonText}>Create Account</Text>
+              <Text style={styles.primaryButtonText}>Create Account</Text>
             )}
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.googleButton, loading && styles.buttonDisabled]}
+            style={[styles.secondaryButton, loading && styles.buttonDisabled]}
             onPress={handleGoogleSignUp}
             disabled={loading}
           >
             <GoogleIcon size={18} />
-            <Text style={styles.googleButtonText}>Continue with Google</Text>
+            <Text style={styles.secondaryButtonText}>Continue with Google</Text>
           </TouchableOpacity>
 
           <View style={styles.signInContainer}>
             <Text style={styles.signInText}>Already have an account? </Text>
             <TouchableOpacity onPress={() => router.push('/(auth)/sign-in')}>
-              <Text style={styles.signInLink}>Sign In</Text>
+              <Text style={styles.signInLinkText}>Sign In</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -152,97 +152,84 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     justifyContent: 'center',
-    padding: AppTheme.spacing.lg,
+    paddingHorizontal: Theme.spacing.lg,
   },
   header: {
-    marginBottom: AppTheme.spacing.xxl,
+    marginBottom: Theme.spacing.xxl,
   },
   title: {
-    fontSize: AppTheme.typography.sizes.heading,
-    fontWeight: AppTheme.typography.weights.bold,
+    fontSize: Theme.typography.sizes.heading,
+    fontWeight: Theme.typography.weights.bold,
     textAlign: 'center',
-    marginBottom: AppTheme.spacing.sm,
-    color: AppTheme.colors.white,
+    marginBottom: Theme.spacing.sm,
+    color: Theme.colors.white,
   },
   subtitle: {
-    fontSize: AppTheme.typography.sizes.md,
+    fontSize: Theme.typography.sizes.md,
     textAlign: 'center',
-    color: AppTheme.colors.white,
+    color: Theme.colors.white,
     opacity: 0.9,
   },
   form: {
     width: '100%',
   },
   input: {
-    backgroundColor: AppTheme.colors.white,
-    borderRadius: AppTheme.borderRadius.md,
-    padding: AppTheme.spacing.md,
-    marginBottom: AppTheme.spacing.md,
-    fontSize: AppTheme.typography.sizes.md,
-    color: AppTheme.colors.secondary[900],
-    shadowColor: AppTheme.colors.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 2,
+    backgroundColor: Theme.colors.white,
+    borderRadius: Theme.borderRadius.md,
+    padding: Theme.spacing.md,
+    marginBottom: Theme.spacing.md,
+    fontSize: Theme.typography.sizes.md,
+    color: Theme.colors.secondary[900],
+    ...Theme.shadows.sm,
   },
-  button: {
-    backgroundColor: AppTheme.colors.primary[800],
-    borderRadius: AppTheme.borderRadius.md,
-    padding: AppTheme.spacing.md,
+  primaryButton: {
+    backgroundColor: Theme.colors.primary[800],
+    borderRadius: Theme.borderRadius.md,
+    padding: Theme.spacing.md,
     alignItems: 'center',
-    marginBottom: AppTheme.spacing.lg,
-    marginTop: AppTheme.spacing.md,
-    shadowColor: AppTheme.colors.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 3,
+    marginBottom: Theme.spacing.lg,
+    marginTop: Theme.spacing.md,
+    ...Theme.shadows.lg,
   },
-  buttonDisabled: {
-    opacity: 0.6,
+  primaryButtonText: {
+    color: Theme.colors.white,
+    fontSize: Theme.typography.sizes.md,
+    fontWeight: Theme.typography.weights.semibold,
   },
-  buttonText: {
-    color: AppTheme.colors.white,
-    fontSize: AppTheme.typography.sizes.md,
-    fontWeight: AppTheme.typography.weights.semibold,
-  },
-  googleButton: {
-    backgroundColor: AppTheme.colors.white,
+  secondaryButton: {
+    backgroundColor: Theme.colors.white,
     borderWidth: 1,
-    borderColor: AppTheme.colors.secondary[300],
-    borderRadius: AppTheme.borderRadius.md,
-    padding: AppTheme.spacing.md,
+    borderColor: Theme.colors.secondary[300],
+    borderRadius: Theme.borderRadius.md,
+    padding: Theme.spacing.md,
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
-    marginBottom: AppTheme.spacing.lg,
-    shadowColor: AppTheme.colors.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 2,
+    marginBottom: Theme.spacing.lg,
+    ...Theme.shadows.sm,
   },
-  googleButtonText: {
-    color: AppTheme.colors.secondary[700],
-    fontSize: AppTheme.typography.sizes.md,
-    fontWeight: AppTheme.typography.weights.medium,
-    marginLeft: AppTheme.spacing.sm,
+  secondaryButtonText: {
+    color: Theme.colors.secondary[700],
+    fontSize: Theme.typography.sizes.md,
+    fontWeight: Theme.typography.weights.medium,
+    marginLeft: Theme.spacing.sm,
+  },
+  buttonDisabled: {
+    opacity: 0.6,
   },
   signInContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
   },
   signInText: {
-    color: AppTheme.colors.white,
-    fontSize: AppTheme.typography.sizes.md,
+    color: Theme.colors.white,
+    fontSize: Theme.typography.sizes.md,
     opacity: 0.8,
   },
-  signInLink: {
-    color: AppTheme.colors.white,
-    fontSize: AppTheme.typography.sizes.md,
-    fontWeight: AppTheme.typography.weights.semibold,
+  signInLinkText: {
+    color: Theme.colors.white,
+    fontSize: Theme.typography.sizes.md,
+    fontWeight: Theme.typography.weights.semibold,
   },
 });
 
-export default SignUpScreen;

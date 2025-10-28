@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { supabase } from '../../lib/auth/mobile';
+import { Theme } from '@/constants/Colors';
 
 export default function AuthCallbackScreen() {
   const params = useLocalSearchParams();
@@ -10,11 +11,11 @@ export default function AuthCallbackScreen() {
     const handleAuthCallback = async () => {
       try {
         // Extract tokens from URL parameters
-        const { access_token, refresh_token, expires_in, token_type } = params;
+        const { access_token, refresh_token } = params;
 
         if (access_token && refresh_token) {
           // Set the session in Supabase
-          const { data, error } = await supabase.auth.setSession({
+          const { error } = await supabase.auth.setSession({
             access_token: access_token as string,
             refresh_token: refresh_token as string,
           });
@@ -22,12 +23,12 @@ export default function AuthCallbackScreen() {
           if (error) {
             router.replace('/(auth)/sign-in');
           } else {
-            router.replace('/(tabs)');
+            router.replace('/home');
           }
         } else {
           router.replace('/(auth)/sign-in');
         }
-      } catch (error) {
+      } catch {
         router.replace('/(auth)/sign-in');
       }
     };
@@ -37,7 +38,7 @@ export default function AuthCallbackScreen() {
 
   return (
     <View style={styles.container}>
-      <ActivityIndicator size="large" color="#007AFF" />
+      <ActivityIndicator size="large" color={Theme.colors.primary[600]} />
       <Text style={styles.text}>Completing sign in...</Text>
     </View>
   );
@@ -48,11 +49,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Theme.colors.white,
   },
   text: {
-    marginTop: 16,
-    fontSize: 16,
-    color: '#666',
+    marginTop: Theme.spacing.md,
+    fontSize: Theme.typography.sizes.md,
+    color: Theme.colors.secondary[600],
   },
 });
+

@@ -1,6 +1,6 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, ActivityIndicator, ViewStyle, TextStyle } from 'react-native';
-import { AppTheme } from '@/constants/Colors';
+import { TouchableOpacity, Text, ActivityIndicator, ViewStyle, TextStyle, StyleSheet } from 'react-native';
+import { Theme } from '@/constants/Colors';
 
 interface ButtonProps {
   title: string;
@@ -23,50 +23,45 @@ export const Button: React.FC<ButtonProps> = ({
   style,
   textStyle,
 }) => {
-  const getButtonStyle = () => {
-    const baseStyle = [styles.button, styles[size]];
-    
-    if (variant === 'primary') {
-      baseStyle.push(styles.primary);
-    } else if (variant === 'secondary') {
-      baseStyle.push(styles.secondary);
-    } else if (variant === 'outline') {
-      baseStyle.push(styles.outline);
-    }
-    
-    if (disabled || loading) {
-      baseStyle.push(styles.disabled);
-    }
-    
-    return baseStyle;
-  };
+  const buttonStyle = [
+    styles.button,
+    styles[size],
+    styles[variant],
+    (disabled || loading) && styles.disabled,
+    style,
+  ];
 
-  const getTextStyle = () => {
-    const baseTextStyle = [styles.text, styles[`${size}Text`]];
-    
-    if (variant === 'primary') {
-      baseTextStyle.push(styles.primaryText);
-    } else if (variant === 'secondary') {
-      baseTextStyle.push(styles.secondaryText);
-    } else if (variant === 'outline') {
-      baseTextStyle.push(styles.outlineText);
+  const textStyles = [
+    styles.text,
+    styles[`${size}Text`],
+    styles[`${variant}Text`],
+    textStyle,
+  ];
+
+  const getActivityIndicatorColor = () => {
+    switch (variant) {
+      case 'primary':
+        return Theme.colors.white;
+      case 'secondary':
+        return Theme.colors.secondary[900];
+      case 'outline':
+        return Theme.colors.primary[600];
+      default:
+        return Theme.colors.white;
     }
-    
-    return baseTextStyle;
   };
 
   return (
     <TouchableOpacity
-      style={[...getButtonStyle(), style]}
+      style={buttonStyle}
       onPress={onPress}
       disabled={disabled || loading}
+      activeOpacity={0.8}
     >
       {loading ? (
-        <ActivityIndicator 
-          color={variant === 'primary' ? AppTheme.colors.white : AppTheme.colors.primary[600]} 
-        />
+        <ActivityIndicator color={getActivityIndicatorColor()} />
       ) : (
-        <Text style={[...getTextStyle(), textStyle]}>{title}</Text>
+        <Text style={textStyles}>{title}</Text>
       )}
     </TouchableOpacity>
   );
@@ -76,67 +71,63 @@ const styles = StyleSheet.create({
   button: {
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: AppTheme.borderRadius.md,
-    shadowColor: AppTheme.colors.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 2,
+    borderRadius: Theme.borderRadius.md,
+    ...Theme.shadows.sm,
   },
   text: {
-    fontWeight: AppTheme.typography.weights.semibold,
+    fontWeight: Theme.typography.weights.semibold,
   },
   
-  // Sizes
+  // Size styles
   sm: {
-    paddingVertical: AppTheme.spacing.sm,
-    paddingHorizontal: AppTheme.spacing.md,
+    paddingVertical: Theme.spacing.sm,
+    paddingHorizontal: Theme.spacing.md,
   },
   md: {
-    paddingVertical: AppTheme.spacing.md,
-    paddingHorizontal: AppTheme.spacing.lg,
+    paddingVertical: Theme.spacing.md,
+    paddingHorizontal: Theme.spacing.lg,
   },
   lg: {
-    paddingVertical: AppTheme.spacing.lg,
-    paddingHorizontal: AppTheme.spacing.xl,
+    paddingVertical: Theme.spacing.lg,
+    paddingHorizontal: Theme.spacing.xl,
   },
   
   // Size text styles
   smText: {
-    fontSize: AppTheme.typography.sizes.sm,
+    fontSize: Theme.typography.sizes.sm,
   },
   mdText: {
-    fontSize: AppTheme.typography.sizes.md,
+    fontSize: Theme.typography.sizes.md,
   },
   lgText: {
-    fontSize: AppTheme.typography.sizes.lg,
+    fontSize: Theme.typography.sizes.lg,
   },
   
-  // Variants
+  // Variant styles
   primary: {
-    backgroundColor: AppTheme.colors.primary[600],
-    shadowOpacity: 0.2,
+    backgroundColor: Theme.colors.primary[600],
+    ...Theme.shadows.md,
   },
   secondary: {
-    backgroundColor: AppTheme.colors.white,
+    backgroundColor: Theme.colors.white,
     borderWidth: 1,
-    borderColor: AppTheme.colors.secondary[300],
+    borderColor: Theme.colors.secondary[300],
   },
   outline: {
     backgroundColor: 'transparent',
     borderWidth: 1,
-    borderColor: AppTheme.colors.primary[600],
+    borderColor: Theme.colors.primary[600],
   },
   
   // Variant text styles
   primaryText: {
-    color: AppTheme.colors.white,
+    color: Theme.colors.white,
   },
   secondaryText: {
-    color: AppTheme.colors.secondary[900],
+    color: Theme.colors.secondary[900],
   },
   outlineText: {
-    color: AppTheme.colors.primary[600],
+    color: Theme.colors.primary[600],
   },
   
   disabled: {

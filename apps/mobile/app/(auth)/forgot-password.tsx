@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { View, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, Alert, ActivityIndicator, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useAuth } from '@/contexts/AuthContext';
-import { GradientBackground, Button, Input, Typography } from '@/components/ui';
-import { AppTheme } from '@/constants/Colors';
+import { Theme } from '@/constants/Colors';
 
 export default function ForgotPasswordScreen() {
   const [email, setEmail] = useState('');
@@ -28,7 +28,7 @@ export default function ForgotPasswordScreen() {
           [{ text: 'OK', onPress: () => router.back() }]
         );
       }
-    } catch (err) {
+    } catch {
       Alert.alert('Error', 'An unexpected error occurred');
     } finally {
       setLoading(false);
@@ -36,84 +36,115 @@ export default function ForgotPasswordScreen() {
   };
 
   return (
-    <GradientBackground>
+    <LinearGradient
+      colors={Theme.gradients.primaryVertical}
+      style={styles.container}
+    >
       <View style={styles.content}>
         <View style={styles.header}>
-          <Typography variant="heading" color="white" align="center">
-            Reset Password
-          </Typography>
-          <Typography 
-            variant="body" 
-            color="white" 
-            align="center"
-            style={styles.subtitle}
-          >
-            Enter your email address and we'll send you a link to reset your password.
-          </Typography>
+          <Text style={styles.title}>Reset Password</Text>
+          <Text style={styles.subtitle}>
+            Enter your email address and we&apos;ll send you a link to reset your password.
+          </Text>
         </View>
 
         <View style={styles.form}>
-          <Input
+          <TextInput
+            style={styles.input}
             placeholder="Email"
+            placeholderTextColor={Theme.colors.secondary[400]}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
             autoCapitalize="none"
             autoCorrect={false}
-            style={styles.input}
           />
 
-          <Button
-            title="Send Reset Email"
+          <TouchableOpacity
+            style={[styles.primaryButton, loading && styles.buttonDisabled]}
             onPress={handleResetPassword}
-            loading={loading}
-            style={styles.button}
-          />
-
-          <TouchableOpacity onPress={() => router.back()}>
-            <Typography 
-              variant="body" 
-              color="white" 
-              align="center"
-              weight="medium"
-              style={styles.backText}
-            >
-              Back to Sign In
-            </Typography>
+            disabled={loading}
+          >
+            {loading ? (
+              <ActivityIndicator color={Theme.colors.white} />
+            ) : (
+              <Text style={styles.primaryButtonText}>Send Reset Email</Text>
+            )}
           </TouchableOpacity>
+
+          <View style={styles.linkContainer}>
+            <TouchableOpacity onPress={() => router.back()}>
+              <Text style={styles.linkText}>Back to Sign In</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
-    </GradientBackground>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
   content: {
     flex: 1,
     justifyContent: 'center',
-    padding: AppTheme.spacing.lg,
+    paddingHorizontal: Theme.spacing.lg,
   },
   header: {
-    marginBottom: AppTheme.spacing.xxl,
+    marginBottom: Theme.spacing.xxl,
+  },
+  title: {
+    fontSize: Theme.typography.sizes.heading,
+    fontWeight: Theme.typography.weights.bold,
+    textAlign: 'center',
+    marginBottom: Theme.spacing.sm,
+    color: Theme.colors.white,
   },
   subtitle: {
-    marginTop: AppTheme.spacing.sm,
-    lineHeight: 22,
+    fontSize: Theme.typography.sizes.md,
+    textAlign: 'center',
+    color: Theme.colors.white,
     opacity: 0.9,
+    lineHeight: Theme.typography.sizes.md * Theme.typography.lineHeights.relaxed,
   },
   form: {
     width: '100%',
   },
   input: {
-    marginBottom: AppTheme.spacing.md,
+    backgroundColor: Theme.colors.white,
+    borderRadius: Theme.borderRadius.md,
+    padding: Theme.spacing.md,
+    marginBottom: Theme.spacing.md,
+    fontSize: Theme.typography.sizes.md,
+    color: Theme.colors.secondary[900],
+    ...Theme.shadows.sm,
   },
-  button: {
-    marginBottom: AppTheme.spacing.lg,
-    marginTop: AppTheme.spacing.md,
+  primaryButton: {
+    backgroundColor: Theme.colors.primary[800],
+    borderRadius: Theme.borderRadius.md,
+    padding: Theme.spacing.md,
+    alignItems: 'center',
+    marginBottom: Theme.spacing.lg,
+    marginTop: Theme.spacing.md,
+    ...Theme.shadows.lg,
   },
-  backText: {
+  primaryButtonText: {
+    color: Theme.colors.white,
+    fontSize: Theme.typography.sizes.md,
+    fontWeight: Theme.typography.weights.semibold,
+  },
+  buttonDisabled: {
+    opacity: 0.6,
+  },
+  linkContainer: {
+    alignItems: 'center',
+  },
+  linkText: {
+    color: Theme.colors.white,
+    fontSize: Theme.typography.sizes.md,
+    fontWeight: Theme.typography.weights.medium,
     opacity: 0.9,
   },
 });
-
-export default ForgotPasswordScreen;
