@@ -1,0 +1,40 @@
+{
+  "name": "knibble",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cross-platform mobile application that delivers AI-generated, bite-sized learning courses on any topic",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently --names \"SERVER,COURSE-GEN,MOBILE\" --prefix-colors \"blue,magenta,cyan\" \"npm run dev:server\" \"npm run dev:course-gen\" \"npm run dev:mobile-sim\"",
+    "dev:server": "npm run dev --workspace=@daily-dose/server",
+    "dev:mobile": "npm run start --workspace=@daily-dose/mobile",
+    "dev:mobile-sim": "npm run ios --workspace=@daily-dose/mobile",
+    "dev:course-gen": "npm run dev --workspace=@knibble/course-generation",
+    "start:server": "npm run start --workspace=@daily-dose/server",
+    "start:mobile": "npm run start --workspace=@daily-dose/mobile",
+    "start:course-gen": "npm run start --workspace=@knibble/course-generation",
+    "build": "npm run build --workspaces --if-present",
+    "build:server": "npm run build --workspace=@daily-dose/server",
+    "build:mobile": "npm run build --workspace=@daily-dose/mobile",
+    "build:course-gen": "npm run build --workspace=@knibble/course-generation",
+    "lint": "npm run lint --workspaces --if-present",
+    "lint:fix": "npm run lint:fix --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present && rm -rf node_modules",
+    "clean:modules": "rm -rf node_modules apps/*/node_modules",
+    "mobile:android": "npm run android --workspace=@daily-dose/mobile",
+    "mobile:ios": "npm run ios --workspace=@daily-dose/mobile",
+    "mobile:web": "npm run web --workspace=@daily-dose/mobile"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
