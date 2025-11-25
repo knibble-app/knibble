@@ -12,6 +12,11 @@ const PORT = process.env.COURSE_GENERATION_PORT || 3001;
 
 app.use(express.json());
 
+// Health check endpoint
+app.get('/health', (_req: Request, res: Response) => {
+  res.json({ status: 'ok', service: 'course-generation', timestamp: new Date().toISOString() });
+});
+
 app.post('/create_course', async (req: Request, res: Response) => {
   try {
     const validation = createCourseRequestSchema.safeParse(req.body);
